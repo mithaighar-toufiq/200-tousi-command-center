@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>#200 TOUSI Command Center - Advanced</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="14" fill="none" stroke="#38d6e8" stroke-width="3"/><path d="M18 20h28M32 20v26" stroke="#eaf6ff" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="52" r="3" fill="#f0b84a"/></svg>
+    <div>
+      <h1>TOUSI <span>Command Center</span></h1>
+      <p class="sub">#200 | TOUSI Command Center | <span class="lvl">Advanced</span> | Capstone of Advanced 48</p>
+    </div>
+  </div>
+  <div class="head-right">
+    <div class="clockbox"><strong id="clock">--:--:--</strong><span id="dateline">Local time</span></div>
+    <button type="button" id="themeBtn" class="btn ghost">Light theme</button>
+  </div>
+</header>
+
+<div class="banner"><strong>Honesty note:</strong> Agent status and system stats on this page are <strong>SIMULATED</strong> for display only - this page does not read your real CPU, RAM, or any live agent. The assistant is <strong>rule-based</strong> and runs fully offline in your browser; it is not a cloud LLM. The 200-project list below is the real roadmap list (152 original + 48 Advanced).</div>
+
+<section class="kpis" aria-label="Key numbers">
+  <div class="kpi"><strong id="kpiTotal">200</strong><span>Total projects</span><small>152 original + 48 Advanced</small></div>
+  <div class="kpi"><strong>54</strong><span>Beginner</span><small>Foundation builds</small></div>
+  <div class="kpi"><strong>89</strong><span>Intermediate</span><small>Core skill builds</small></div>
+  <div class="kpi"><strong>57</strong><span>Advanced</span><small>9 original + 48 new</small></div>
+  <div class="kpi"><strong>25</strong><span>TOUSI agents</span><small>Roster - status simulated</small></div>
+  <div class="kpi gold"><strong>200 / 280</strong><span>Roadmap progress</span><small>71% of the 280 plan</small></div>
+</section>
+
+<main>
+<section class="panel" id="explorerPanel">
+  <div class="panel-head">
+    <div>
+      <h2>All 200 Projects Explorer</h2>
+      <p>Every project from #1 to #200. Search by name or number, filter by level, sort your way.</p>
+    </div>
+    <div class="result-count" id="resultCount">Showing 200 of 200</div>
+  </div>
+  <div class="controls">
+    <input id="search" type="search" placeholder="Search name or number, e.g. Chess or 200" aria-label="Search projects">
+    <div class="filter-row" role="group" aria-label="Filter by level">
+      <button type="button" class="chip active" data-level="All">All <span>200</span></button>
+      <button type="button" class="chip" data-level="Beginner">Beginner <span>54</span></button>
+      <button type="button" class="chip" data-level="Intermediate">Intermediate <span>89</span></button>
+      <button type="button" class="chip" data-level="Advanced">Advanced <span>57</span></button>
+    </div>
+    <select id="sortSel" aria-label="Sort projects">
+      <option value="numAsc">Sort: Number 1 to 200</option>
+      <option value="numDesc">Sort: Number 200 to 1</option>
+      <option value="nameAsc">Sort: Name A to Z</option>
+      <option value="nameDesc">Sort: Name Z to A</option>
+    </select>
+    <button type="button" id="resetBtn" class="btn ghost">Reset</button>
+  </div>
+  <div class="level-bars" aria-hidden="true">
+    <div class="lbar"><span>Beginner 54</span><div class="track"><i class="fill b" style="width:27%"></i></div></div>
+    <div class="lbar"><span>Intermediate 89</span><div class="track"><i class="fill i" style="width:44.5%"></i></div></div>
+    <div class="lbar"><span>Advanced 57</span><div class="track"><i class="fill a" style="width:28.5%"></i></div></div>
+  </div>
+  <div id="projectGrid" class="project-grid"></div>
+  <p id="noResults" class="empty" hidden>No project matches that search. Try a different name or number.</p>
+</section>
+
+<div class="grid2">
+<section class="panel" id="agentsPanel">
+  <div class="panel-head">
+    <div>
+      <h2>25-Agent Roster</h2>
+      <p>The TOUSI agent family. Names and roles are the real roster; status is a display simulation.</p>
+    </div>
+    <span class="sim-tag">SIMULATION</span>
+  </div>
+  <p class="note">Status labels below are <strong>simulated</strong> - this offline page cannot check live agents. Agents marked Registry are the ones present in the local agent registry; the rest are planned roster members.</p>
+  <div id="agentGrid" class="agent-grid"></div>
+</section>
+
+<section class="panel" id="statsPanel">
+  <div class="panel-head">
+    <div>
+      <h2>System Stats</h2>
+      <p>Command-center style meters for display.</p>
+    </div>
+    <span class="sim-tag">SIMULATED</span>
+  </div>
+  <p class="note">These numbers are <strong>simulated</strong> - generated in your browser for the dashboard look. They are not your real CPU, RAM, disk, or network readings.</p>
+  <div class="stat"><div class="stat-top"><span>CPU load (simulated)</span><strong id="cpuVal">-</strong></div><div class="track big"><i id="cpuBar" class="fill cpu"></i></div></div>
+  <div class="stat"><div class="stat-top"><span>Memory (simulated)</span><strong id="ramVal">-</strong></div><div class="track big"><i id="ramBar" class="fill ram"></i></div></div>
+  <div class="stat"><div class="stat-top"><span>Storage (simulated)</span><strong id="diskVal">-</strong></div><div class="track big"><i id="diskBar" class="fill disk"></i></div></div>
+  <div class="stat"><div class="stat-top"><span>Network (simulated)</span><strong id="netVal">-</strong></div><div class="track big"><i id="netBar" class="fill net"></i></div></div>
+  <canvas id="spark" width="520" height="90" aria-label="Simulated CPU history chart"></canvas>
+  <div class="stat-grid">
+    <div><strong id="uptime">00:00</strong><span>Session uptime (this page)</span></div>
+    <div><strong id="agentSimCount">25</strong><span>Agents in roster (simulated status)</span></div>
+    <div><strong>200</strong><span>Projects indexed</span></div>
+    <div><strong>Offline</strong><span>Mode - no server needed</span></div>
+  </div>
+</section>
+</div>
+
+<div class="grid2">
+<section class="panel" id="assistantPanel">
+  <div class="panel-head">
+    <div>
+      <h2>Ask TOUSI</h2>
+      <p>Main TOUSI hu, Boss ki assistant. Main projects, counts, agents aur roadmap ke baare me bataungi.</p>
+    </div>
+    <span class="sim-tag alt">RULE-BASED</span>
+  </div>
+  <p class="note">Rule-based assistant - keyword rules in this page, fully offline. Not a cloud LLM, no data leaves your browser. Chat history stays in this browser only.</p>
+  <div id="chatBox" class="chat-box" aria-live="polite"></div>
+  <div class="quick-row">
+    <button type="button" class="quick" data-q="Kitne projects hai total?">Kitne projects?</button>
+    <button type="button" class="quick" data-q="Advanced kitne hai?">Advanced count</button>
+    <button type="button" class="quick" data-q="Agents kaun kaun hai?">Agents</button>
+    <button type="button" class="quick" data-q="Roadmap 280 kya hai?">Roadmap 280</button>
+    <button type="button" class="quick" data-q="Project 200 kya hai?">Project 200</button>
+    <button type="button" class="quick" data-q="Tum kaun ho?">Tum kaun ho?</button>
+  </div>
+  <form id="chatForm" class="chat-form">
+    <input id="chatInput" type="text" placeholder="TOUSI se pucho... e.g. Beginner kitne hai?" aria-label="Message TOUSI" autocomplete="off">
+    <button type="submit" class="btn primary">Send</button>
+    <button type="button" id="clearChat" class="btn ghost">Clear</button>
+  </form>
+</section>
+
+<section class="panel" id="roadmapPanel">
+  <div class="panel-head">
+    <div>
+      <h2>Milestone Roadmap</h2>
+      <p>152 to 200 to 250 to 280 - the full TOUSI build plan.</p>
+    </div>
+    <span class="sim-tag alt">200 / 280</span>
+  </div>
+  <div class="road-progress"><div class="track big"><i class="fill road" style="width:71.4%"></i></div><span>200 of 280 complete - 71%</span></div>
+  <ol class="timeline">
+    <li class="done">
+      <div class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div>
+      <div><strong>152 - Original Projects</strong><span class="tag done-tag">Complete</span>
+      <p>Beginner 54, Intermediate 89, Advanced 9. Ends with #152 Flagship AI Ecosystem.</p></div>
+    </li>
+    <li class="current">
+      <div class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor"/></svg></div>
+      <div><strong>200 - Advanced 48 Capstone</strong><span class="tag current-tag">You are here</span>
+      <p>#153 to #200 Advanced builds, ending with this page: #200 TOUSI Command Center. Advanced total becomes 57.</p></div>
+    </li>
+    <li class="next">
+      <div class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></div>
+      <div><strong>250 - Cybersecurity 50</strong><span class="tag next-tag">Next</span>
+      <p>#201 to #250 cybersecurity beginner projects for the BCA Cyber Security direction.</p></div>
+    </li>
+    <li class="next">
+      <div class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></div>
+      <div><strong>280 - AI 30 Final</strong><span class="tag next-tag">Final</span>
+      <p>#251 to #280 AI projects complete the 280 plan.</p></div>
+    </li>
+  </ol>
+  <div class="road-cards">
+    <div><strong>152</strong><span>Original done</span></div>
+    <div><strong>+48</strong><span>Advanced done</span></div>
+    <div><strong>+50</strong><span>Cybersecurity next</span></div>
+    <div><strong>+30</strong><span>AI final</span></div>
+    <div class="gold"><strong>280</strong><span>Grand total</span></div>
+  </div>
+</section>
+</div>
+</main>
+
+<footer>
+  <p>TOUSI Command Center - Project #200 of 200, capstone of the Advanced 48. Agent status and system stats are simulated; the assistant is rule-based and offline.</p>
+  <p class="credit">Built by MITHAIGHAR TOUFIQ</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
